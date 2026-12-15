@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buat Bebe</title>
+<meta name="claude:search" content="Surat digital romantis berbahasa Indonesia untuk pacar bernama Bebe. Isinya permintaan maaf dan ajakan tulus untuk sama-sama berubah, dibaca paragraf demi paragraf dengan tombol lanjut, lalu pilihan jawaban di akhir. Tampilan malam bernuansa lampu meja hangat, mirip surat cinta atau kartu permintaan maaf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3eef7; --paper:#fffdfb; --ink:#2b2236; --soft:#6d6180; --lamp:#c2410c; --line:#e4dbee; --glow:rgba(251,191,36,.25);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#16111f;--paper:#211a2e;--ink:#f3ecf8;--soft:#b3a6c6;--lamp:#fbbf72;--line:#372c4a;--glow:rgba(251,191,36,.16)}
+}
+:root[data-theme="dark"]{--bg:#16111f;--paper:#211a2e;--ink:#f3ecf8;--soft:#b3a6c6;--lamp:#fbbf72;--line:#372c4a;--glow:rgba(251,191,36,.16)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:1.2rem;line-height:1.7;
+  background-image:radial-gradient(60rem 30rem at 50% -8rem,var(--glow),transparent 70%);display:flex;justify-content:center;padding:2.5rem 1.1rem 4rem}
+main{width:100%;max-width:34rem}
+.name{font-family:"Caveat","Segoe Script",cursive;font-size:3.2rem;line-height:1.05;margin:0 0 .3rem;color:var(--lamp)}
+.sub{margin:0 0 2rem;color:var(--soft);font-style:italic}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:1.6rem 1.4rem;min-height:12rem}
+.paper p{margin:0 0 1.1rem;animation:in .7s ease both}
+.paper p:last-child{margin-bottom:0}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.sign{font-family:"Caveat",cursive;font-size:1.7rem;color:var(--lamp);margin-top:1.2rem}
+.next,.choice button{font:inherit;cursor:pointer;border-radius:999px;border:1.5px solid var(--lamp);padding:.7rem 1.5rem;background:transparent;color:var(--ink);transition:background .2s,color .2s}
+.next{margin-top:1.4rem}
+.next:hover,.choice button:hover,.next:focus-visible,.choice button:focus-visible{background:var(--lamp);color:var(--bg);outline:none}
+.choice{margin-top:1.6rem}
+.choice h2{font-family:"Caveat",cursive;font-size:2.2rem;margin:0 0 .8rem;font-weight:600}
+.choice .row{display:flex;flex-wrap:wrap;gap:.7rem}
+.choice .yes{background:var(--lamp);color:var(--bg)}
+.reply{margin-top:1.4rem;padding:1.2rem 1.3rem;border-left:3px solid var(--lamp);background:var(--paper);border-radius:0 14px 14px 0;animation:in .7s ease both}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.paper p,.reply{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="name">buat bebeku sayang</h1>
+  <p class="sub">dari cowomu yang gantenk,di baca be.</p>
+  <section class="paper" id="letter" aria-live="polite"></section>
+  <button class="next" id="next" type="button">Lanjut baca</button>
+  <section class="choice" id="choice" hidden>
+    <h2>Gimana, Be?</h2>
+    <div class="row">
+      <button class="yes" id="yes" type="button">Iya, kita coba lagi</button>
+      <button id="wait" type="button">Aku butuh waktu dulu</button>
+    </div>
+  </section>
+  <div class="reply" id="reply" hidden></div>
+</main>
+<script>
+var lines=[
+"sayangg, aku tauu belakangan ini kita sering capee sama satu sama lain. aku ngga mau pura2 semuanya baik-baik aja.",
+"aku juga ngga mau cuma nyalahin kamu ada bagian dari aku yang bikin keadaan makin berat, dan aku mau mengakuinya.",
+"tapi jujur, aku sedih kalau kita terus begini: gampang salah paham, gampang diam-diaman, lalu sama-sama terluka.",
+"jadi aku mau minta tolong, pelan-pelan dan tanpa menuntut: maukah kita sama-sama berubah dari pola yang ini? Aku berubah di bagianku, kamu di bagianmu, dan kita saling bantu.",
+"yang aku janjikan: dengerin dulu sebelum membalas, ngomong baik-baik waktu lagi kesal, dan nggak menghilang waktu kita lagi ada masalah.",
+"aku sayang kamu, Be. Bukan supaya kamu jadi orang lain, tapi karena aku pengen kita jadi lebih baik, bareng-bareng."
+];
+var i=0,box=document.getElementById("letter"),btn=document.getElementById("next");
+function show(){
+  var p=document.createElement("p");p.textContent=lines[i];box.appendChild(p);i++;
+  if(i===lines.length){
+    var s=document.createElement("div");s.className="sign";s.textContent="— yang sayang kamu";box.appendChild(s);
+    btn.hidden=true;document.getElementById("choice").hidden=false;
+  }
+}
+btn.addEventListener("click",show);show();
+var reply=document.getElementById("reply");
+function say(t){reply.textContent=t;reply.hidden=false;reply.scrollIntoView({behavior:"smooth",block:"center"})}
+document.getElementById("yes").addEventListener("click",function(){say("Makasih, Be. Aku mulai dari hari ini, dan aku bakal buktiin lewat sikap, bukan cuma kata-kata. Kita pelan-pelan ya.")});
+document.getElementById("wait").addEventListener("click",function(){say("Nggak apa-apa, Be. Ambil waktu yang kamu butuh. Aku tunggu, dan aku nggak akan memaksa.")});
+</script>
+</body>
+</html>
